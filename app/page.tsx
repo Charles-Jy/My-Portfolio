@@ -6,55 +6,58 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Award,
+  BookOpen,
+  Braces,
   Code2,
+  Database,
+  FileCode,
+  Layers,
+  Monitor,
+  Palette,
+  Server,
+  Smartphone,
+  Terminal,
   FileText,
   FolderGit2,
   Github,
   GraduationCap,
   Instagram,
-  Music2,
+  Linkedin,
   MapPinned,
   UserRound,
   X,
 } from "lucide-react";
 
-/* =========================================================
-   EDIT YOUR DETAILS HERE
-   ========================================================= */
-
-// Put your CV in public/cv.pdf then write "/cv.pdf", or paste a Google Drive link.
 const CV_URL = "/Curriculum-Vitae.pdf";
 
-// Example: "https://github.com/your-username"
 const GITHUB_URL = "https://github.com/Charles-Jy/QuizWhizz_Online-Quiz-Website";
 
-const SKILLS = [
+const SKILL_GROUPS = [
   {
-    category: "Frontend",
+    title: "Frontend",
+    icon: Monitor,
     items: [
-      { name: "HTML", icon: "html" },
-      { name: "CSS", icon: "css" },
-      { name: "JavaScript", icon: "javascript" },
+      { name: "HTML", icon: FileCode },
+      { name: "CSS", icon: Palette },
+      { name: "JavaScript", icon: Braces },
     ],
   },
   {
-    category: "Framework",
-    items: [{ name: "React", icon: "react" }],
-  },
-  {
-    category: "Backend",
+    title: "Backend",
+    icon: Server,
     items: [
-      { name: "PHP", icon: "php" },
-      { name: "MySQL", icon: "mysql" },
+      { name: "PHP", icon: Terminal },
+      { name: "MySQL", icon: Database },
     ],
   },
-] as const;
-
-// Add or remove projects. Example:
-// { name: "Library System", description: "Tracks borrowed books.", url: "https://github.com/..." }
+  {
+    title: "Framework",
+    icon: Layers,
+    items: [{ name: "React Native", icon: Smartphone }],
+  },
+];
 const PROJECTS: { name: string; description: string; url: string }[] = [];
-
-// Put these photos in public/images. Add more lines for more photos.
 const TOUR_PHOTOS = [
   "/images/gallery-1.jpeg",
   "/images/gallery-2.jpg",
@@ -66,7 +69,21 @@ const TOUR_PHOTOS = [
   "/images/gallery-8.jpeg",
 ];
 
-/* ========================================================= */
+const CERTIFICATES = ["/images/Certificate.jpg"];
+
+// Pages of the flip book, in order. The first is the cover, the last is the back cover.
+// Every page is just an image. Use an even number of images (8, 10, 12...).
+const BOOK_PAGES = [
+  "/images/Book-1.jpg",
+  "/images/Book-2.jpg",
+  "/images/Book-3.jpg",
+  "/images/Book-4.jpg",
+  "/images/Book-5.jpg",
+  "/images/Book-6.jpg",
+  "/images/Book-7.jpg",
+  "/images/Book-8.jpg",
+];
+
 
 type StoryItem = {
   eyebrow: string;
@@ -103,7 +120,7 @@ const education: StoryItem[] = [
     eyebrow: "2018 — 2022",
     title: "Junior High School",
     description:
-      "Inayangan National High School was where I explored my interests, developed necessary skills, and prepared for the next step in my academic journey. ",
+      "Inayangan National High School was where I explored my interests, developed necessary skills, and prepared for the next step in my academic journey.",
     image: "/images/inhs.jpg",
   },
   {
@@ -259,7 +276,15 @@ function StoryList({ items }: { items: StoryItem[] }) {
   );
 }
 
-function Gallery({ photos }: { photos: string[] }) {
+function Gallery({
+  photos,
+  label = "Educational tour photo",
+  wide = false,
+}: {
+  photos: string[];
+  label?: string;
+  wide?: boolean;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const touchStart = useRef(0);
   const [current, setCurrent] = useState(0);
@@ -281,12 +306,12 @@ function Gallery({ photos }: { photos: string[] }) {
 
   return (
     <>
-      <div className="photo-grid">
+      <div className={wide ? `photo-grid wide${photos.length === 1 ? " one" : ""}` : "photo-grid"}>
         {photos.map((src, index) => (
           <div className="reveal" key={src}>
             <Tilt className="photo-tile" strength={12}>
               <button type="button" onClick={() => open(index)} aria-label={`Open photo ${index + 1}`}>
-                <Photo src={src} alt={`Educational tour photo ${index + 1}`} />
+                <Photo src={src} alt={`${label} ${index + 1}`} />
               </button>
             </Tilt>
           </div>
@@ -306,7 +331,7 @@ function Gallery({ photos }: { photos: string[] }) {
         onTouchEnd={swipeEnd}
       >
         <figure>
-          <Photo key={photos[current]} src={photos[current]} alt={`Educational tour photo ${current + 1}`} />
+          <Photo key={photos[current]} src={photos[current]} alt={`${label} ${current + 1}`} />
         </figure>
         <div className="lightbox-controls">
           <button type="button" onClick={() => step(-1)} aria-label="Previous photo">
@@ -358,68 +383,54 @@ function ProfileSection({ children }: { children: ReactNode }) {
 
 const workCards = [
   { id: "cv", label: "CV", icon: FileText, title: "My CV", text: "My background, education, and experience in one document." },
-  { id: "skills", label: "Skills", icon: Code2, title: "What skill I can Offer", text: "Literacy in frontend, framework, and backend technologies." },
+  { id: "skills", label: "Skills", icon: Code2, title: "Programming languages", text: "The languages I use to build things." },
   { id: "projects", label: "Projects", icon: FolderGit2, title: "Things I've built", text: "My code and experiments on GitHub." },
 ];
 
-function SkillIcon({ icon }: { icon: (typeof SKILLS)[number]["items"][number]["icon"] }) {
-  if (icon === "html" || icon === "css") {
-    const color = icon === "html" ? "#e44d26" : "#1572b6";
-    const number = icon === "html" ? "5" : "3";
-
-    return (
-      <svg className="skill-icon" viewBox="0 0 48 48" aria-hidden="true">
-        <path fill={color} d="M7 3h34l-3 36-14 6-14-6L7 3Z" />
-        <path fill="rgba(255,255,255,.18)" d="M24 7h13l-2.5 29L24 40V7Z" />
-        <text x="24" y="33" textAnchor="middle" fill="white" fontSize="24" fontWeight="700">
-          {number}
-        </text>
-      </svg>
-    );
-  }
-
-  if (icon === "javascript") {
-    return (
-      <svg className="skill-icon" viewBox="0 0 48 48" aria-hidden="true">
-        <rect x="4" y="4" width="40" height="40" rx="4" fill="#f0db4f" />
-        <text x="24" y="34" textAnchor="middle" fill="#323330" fontSize="17" fontWeight="700">
-          JS
-        </text>
-      </svg>
-    );
-  }
-
-  if (icon === "react") {
-    return (
-      <svg className="skill-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <g stroke="#61dafb" strokeWidth="2">
-          <ellipse cx="24" cy="24" rx="21" ry="8" />
-          <ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(60 24 24)" />
-          <ellipse cx="24" cy="24" rx="21" ry="8" transform="rotate(120 24 24)" />
-        </g>
-        <circle cx="24" cy="24" r="3.5" fill="#61dafb" />
-      </svg>
-    );
-  }
-
-  if (icon === "php") {
-    return (
-      <svg className="skill-icon" viewBox="0 0 48 48" aria-hidden="true">
-        <ellipse cx="24" cy="24" rx="22" ry="15" fill="#777bb3" />
-        <text x="24" y="28" textAnchor="middle" fill="white" fontSize="12" fontWeight="700">
-          PHP
-        </text>
-      </svg>
-    );
-  }
+/* Button that opens a pop-up listing my skills, grouped, with icons. */
+function SkillsModule() {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const close = () => dialogRef.current?.close();
 
   return (
-    <svg className="skill-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M8 12c0-3 7-5 16-5s16 2 16 5-7 5-16 5-16-2-16-5Z" fill="#00758f" />
-      <path d="M8 12v8c0 3 7 5 16 5s16-2 16-5v-8c0 3-7 5-16 5S8 15 8 12Z" fill="#00758f" />
-      <path d="M8 20v8c0 3 7 5 16 5s16-2 16-5v-8c0 3-7 5-16 5S8 23 8 20Z" fill="#f29111" />
-      <path d="M8 28v8c0 3 7 5 16 5s16-2 16-5v-8c0 3-7 5-16 5S8 31 8 28Z" fill="#00758f" />
-    </svg>
+    <>
+      <button type="button" className="button solid" onClick={() => dialogRef.current?.showModal()}>
+        <Layers size={16} /> View skills
+      </button>
+      <dialog
+        ref={dialogRef}
+        className="skills-dialog"
+        aria-label="My skills"
+        onClick={(e) => e.target === e.currentTarget && close()}
+      >
+        <div className="skills-panel">
+          <div className="skills-head">
+            <div>
+              <span className="eyebrow">TECH STACK</span>
+              <h3>My Skills</h3>
+            </div>
+            <button type="button" className="icon-button" onClick={close} aria-label="Close skills">
+              <X size={20} />
+            </button>
+          </div>
+          {SKILL_GROUPS.map(({ title, icon: GroupIcon, items }) => (
+            <section className="skill-group" key={title}>
+              <h4>
+                <GroupIcon size={16} /> {title}
+              </h4>
+              <ul>
+                {items.map(({ name, icon: Icon }, index) => (
+                  <li key={name} style={{ ["--i" as string]: index }}>
+                    <Icon size={26} strokeWidth={1.4} />
+                    <span>{name}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </dialog>
+    </>
   );
 }
 
@@ -433,8 +444,7 @@ function WorkContent({ id }: { id: string }) {
       <span className="button disabled">CV coming soon</span>
     );
   }
-  if (id === "skills") return <SkillsPopup />;
-
+  if (id === "skills") return <SkillsModule />;
   return (
     <>
       {PROJECTS.map((project) => (
@@ -453,58 +463,6 @@ function WorkContent({ id }: { id: string }) {
           <Github size={16} /> GitHub link coming soon
         </span>
       )}
-    </>
-  );
-}
-
-function SkillsPopup() {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
-  return (
-    <>
-      <button
-        className="button solid skills-trigger"
-        type="button"
-        onClick={() => dialogRef.current?.showModal()}
-      >
-        View Programming Languages <ArrowUpRight size={15} />
-      </button>
-      <dialog
-        className="skills-dialog"
-        ref={dialogRef}
-        aria-labelledby="skills-dialog-title"
-        onClick={(event) => {
-          if (event.target === event.currentTarget) dialogRef.current?.close();
-        }}
-      >
-        <div className="skills-dialog-content">
-          <button
-            className="skills-dialog-close"
-            type="button"
-            aria-label="Close skills"
-            onClick={() => dialogRef.current?.close()}
-          >
-            <X size={18} />
-          </button>
-          <span className="eyebrow">SKILLS I OFFER</span>
-          <h2 id="skills-dialog-title">Technologies I use</h2>
-          <div className="skill-groups">
-            {SKILLS.map(({ category, items }) => (
-              <section className="skill-group" key={category}>
-                <h4>{category}</h4>
-                <ul className="skill-list">
-                  {items.map(({ name, icon }) => (
-                    <li className="skill-item" key={name}>
-                      <SkillIcon icon={icon} />
-                      <span>{name}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-        </div>
-      </dialog>
     </>
   );
 }
@@ -617,6 +575,140 @@ function WorkCarousel({ current, onChange }: { current: number; onChange: (index
   );
 }
 
+/* A book made only of images. Tap the book, or use the arrows, to turn the pages. */
+function FlipBook({ pages }: { pages: string[] }) {
+  const sheets = Math.ceil(pages.length / 2); // each sheet has a front and a back page
+  const [page, setPage] = useState(0);
+  const step = (by: number) => setPage((p) => Math.min(sheets, Math.max(0, p + by)));
+  // Slide the book so a closed cover (or back cover) sits in the middle
+  const shift = page === 0 ? -25 : page === sheets ? 25 : 0;
+
+  return (
+    <div
+      className="book-wrap"
+      tabIndex={0}
+      aria-label="Photo book"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") step(1);
+        if (e.key === "ArrowLeft") step(-1);
+      }}
+    >
+      <div className="book" style={{ transform: `translateX(${shift}%)` }}>
+        {Array.from({ length: sheets }, (_, i) => {
+          const flipped = i < page;
+          const back = pages[2 * i + 1];
+          return (
+            <div
+              key={i}
+              className={flipped ? "sheet flipped" : "sheet"}
+              style={{ zIndex: flipped ? i + 1 : sheets - i }}
+              onClick={() => (i === page ? step(1) : i === page - 1 ? step(-1) : undefined)}
+            >
+              <div className="face front">
+                <Photo src={pages[2 * i]} alt={`Book page ${2 * i + 1}`} />
+              </div>
+              <div className="face back">
+                {back ? <Photo src={back} alt={`Book page ${2 * i + 2}`} /> : null}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="carousel-controls">
+        <button type="button" onClick={() => step(-1)} disabled={page === 0} aria-label="Previous page">
+          <ChevronLeft size={18} />
+        </button>
+        <span className="book-count">
+          {page} / {sheets}
+        </span>
+        <button type="button" onClick={() => step(1)} disabled={page === sheets} aria-label="Next page">
+          <ChevronRight size={18} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* Two buttons: one shows the certificates, the other opens the flip book. */
+function Extras() {
+  const [shown, setShown] = useState<"cert" | "book" | null>(null);
+  const toggle = (name: "cert" | "book") => setShown((now) => (now === name ? null : name));
+
+  return (
+    <div className="extras">
+      <div className="extras-tabs">
+        <button
+          type="button"
+          className={shown === "cert" ? "button solid" : "button"}
+          aria-pressed={shown === "cert"}
+          onClick={() => toggle("cert")}
+        >
+          <Award size={16} /> Certificates
+        </button>
+        <button
+          type="button"
+          className={shown === "book" ? "button solid" : "button"}
+          aria-pressed={shown === "book"}
+          onClick={() => toggle("book")}
+        >
+          <BookOpen size={16} /> Photo Book
+        </button>
+      </div>
+      {shown === "cert" && (
+        <div className="extras-panel" key="cert">
+          <Gallery photos={CERTIFICATES} label="Certificate" wide />
+        </div>
+      )}
+      {shown === "book" && (
+        <div className="extras-panel" key="book">
+          <FlipBook pages={BOOK_PAGES} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* Floating 3D shapes that slowly turn. Pure decoration. */
+const shapes = [
+  { left: "8%", top: "14%", size: 90, z: -120, time: 38, ring: false },
+  { left: "78%", top: "10%", size: 140, z: -380, time: 52, ring: true },
+  { left: "62%", top: "46%", size: 70, z: 60, time: 30, ring: false },
+  { left: "14%", top: "58%", size: 130, z: -260, time: 60, ring: true },
+  { left: "40%", top: "80%", size: 100, z: -80, time: 44, ring: false },
+  { left: "88%", top: "72%", size: 80, z: -200, time: 34, ring: false },
+];
+
+function Background3D() {
+  return (
+    <div className="bg3d" aria-hidden="true">
+      <div className="bg-world">
+        {shapes.map((shape, index) => (
+          <div
+            className="shape"
+            key={index}
+            style={{
+              left: shape.left,
+              top: shape.top,
+              transform: `translateZ(${shape.z}px)`,
+              ["--s" as string]: `${shape.size}px`,
+              ["--t" as string]: `${shape.time}s`,
+            }}
+          >
+            {shape.ring ? (
+              <div className="ring3d" />
+            ) : (
+              <div className="cube">
+                <i /><i /><i /><i /><i /><i />
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const rootRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState("profile");
@@ -657,13 +749,14 @@ export default function Home() {
 
   return (
     <main ref={rootRef}>
+      <Background3D />
       <aside className="sidebar">
         <a className="brand-mark" href="#profile" aria-label="Back to profile">
           C<span>.</span>
         </a>
         <nav className="side-nav" aria-label="Main navigation">
           {navItems.map(({ label, id, icon: Icon }) => {
-            // CV, Skills and Projects all live in the "work" section.
+            // CV, Skills and Projects all live in the "work" section
             const index = workCards.findIndex((item) => item.id === id);
             const isActive = index < 0 ? active === id : active === "work" && card === index;
             return (
@@ -691,6 +784,7 @@ export default function Home() {
               background, my skills and projects, the places I&apos;ve experienced,
               and the moments that continue to shape my journey.
             </p>
+            <h2>Get to know me more</h2>
             <p>
               Full Name: Charles Jay B. Eco <br />
               Birthday: December 12, 2006 <br />
@@ -734,6 +828,13 @@ export default function Home() {
           </SectionHeading>
           <StoryList items={tourCards} />
 
+          <div className="reveal extras-block">
+            <SectionHeading label="MORE FROM THE TRIP" title="Certificates & Photo Book">
+              Choose one to open it.
+            </SectionHeading>
+            <Extras />
+          </div>
+
           <div className="gallery-block">
             <SectionHeading label="THE GALLERY" title="Moments in pictures">
               Tap a photo to see it larger.
@@ -748,14 +849,14 @@ export default function Home() {
             <h2>Let&apos;s stay connected.</h2>
           </div>
           <div className="social-links">
-            <a href="https://www.instagram.com/sharls_jei/" target="_blank" rel="noreferrer">
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
               <Instagram size={17} /> Instagram <ArrowUpRight size={15} />
             </a>
-            <a href="https://www.facebook.com/sharlsjei/" target="_blank" rel="noreferrer">
+            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
               <UserRound size={17} /> Facebook <ArrowUpRight size={15} />
             </a>
-            <a href="https://www.tiktok.com/@sharls_jei" target="_blank" rel="noreferrer">
-              <Music2 size={17} /> TikTok <ArrowUpRight size={15} />
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+              <Linkedin size={17} /> LinkedIn <ArrowUpRight size={15} />
             </a>
           </div>
           <span className="copyright">© 2026 CHARLES JAY. ALL RIGHTS RESERVED.</span>
