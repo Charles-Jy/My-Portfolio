@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent, ReactNode, TouchEvent } from "react";
+import Loader from "./components/Loader";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -23,11 +24,12 @@ import {
   Github,
   GraduationCap,
   Instagram,
-  Linkedin,
+  Mail,
   MapPinned,
   UserRound,
   X,
 } from "lucide-react";
+const EMAIL = "mr.charlesjay.eco@gmail.com";
 
 const CV_URL = "/Curriculum-Vitae.pdf";
 
@@ -749,6 +751,7 @@ export default function Home() {
 
   return (
     <main ref={rootRef}>
+      <Loader />  
       <Background3D />
       <aside className="sidebar">
         <a className="brand-mark" href="#profile" aria-label="Back to profile">
@@ -855,8 +858,8 @@ export default function Home() {
             <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
               <UserRound size={17} /> Facebook <ArrowUpRight size={15} />
             </a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
-              <Linkedin size={17} /> LinkedIn <ArrowUpRight size={15} />
+            <a href={`mailto:${EMAIL}`}>
+              <Mail size={17} /> Email <ArrowUpRight size={15} />
             </a>
           </div>
           <span className="copyright">© 2026 CHARLES JAY. ALL RIGHTS RESERVED.</span>

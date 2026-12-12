@@ -1,0 +1,16 @@
+/* Loading screen styles. Uses --bg, --muted and --accent from globals.css. */
+.loader {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; background: var(--bg);
+  transition: opacity .6s ease, visibility .6s ease;
+}
+.loader.hide { opacity: 0; visibility: hidden; }
+.loader-mark { font: 600 72px "Playfair Display", serif; letter-spacing: -8px; animation: loader-float 1.8s ease-in-out infinite; }
+.loader-mark span { color: var(--accent); }
+.loader p { margin: 0; color: var(--muted); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; }
+.loader-bar { width: 160px; height: 2px; margin-top: 10px; overflow: hidden; border-radius: 2px; background: rgba(255,255,255,.1); }
+.loader-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; animation: loader-fill 1.5s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes loader-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes loader-float { 50% { transform: translateY(-8px); } }
+body:has(.loader:not(.hide)) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .loader-mark { animation: none; } }

@@ -279,8 +279,9 @@ body:has(.lightbox[open]) { overflow: hidden; }
   .side-nav a { flex: 1 1; min-width: 0; gap: 3px; padding: 6px 0; }
   .side-nav span { font-size: 9px; white-space: nowrap; }
   .page-content { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
-  .profile-gallery-wrap { height: 560px; }
+  .profile-gallery-wrap { height: clamp(220px, 62vw, 340px); } /* keeps the photos landscape */
   .gallery-image { flex-basis: 90vw; }
+  .profile-overlay h1 { font-size: clamp(30px, 9.5vw, 50px); }
   .horizontal-track { animation-duration: 30s; }
   .profile-overlay { left: 7%; right: 7%; bottom: 12%; }
   .floating-photo { width: 125px; height: 160px; right: 6%; bottom: -45px; }
